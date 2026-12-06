@@ -268,7 +268,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pub { display: grid; grid-template-columns: 88px 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .pub[hidden] { display: none; }
 .pub__year { font: 500 14px/1.6 var(--mono); color: var(--ink-faint); }
-.pub__type { display: inline-block; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: 8px; }
+.pub__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pub__type { display: inline-block; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.pub__status { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 4px 7px; border-radius: 5px; border: 1px solid currentColor; color: var(--ink-faint); }
+.pub__status--done { color: var(--marsh); background: color-mix(in srgb, var(--marsh) 12%, transparent); border-color: transparent; }
+.pub__status--soon { color: var(--sea); background: color-mix(in srgb, var(--sea) 12%, transparent); border-color: transparent; }
+.pub__status--review { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.pubs__foot { margin-top: 20px; }
+.pubs__foot[hidden] { display: none; }
+.pubs__more { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
 .pub__title { font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.35; margin: 0 0 6px; }
 .pub__title a { text-decoration: none; }
 .pub__title a:hover { color: var(--brand); }

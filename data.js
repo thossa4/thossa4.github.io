@@ -302,136 +302,136 @@ const SITE = {
   // type: "journal" | "chapter" | "review" | "other" | "presentation"
   publications: [
     {
-      type: "journal", year: 2026,
+      type: "journal", year: 2026, status: "Published", selected: true,
       authors: "Hossain, T., & Leitner, M.",
       title: "Multi-Hazard Coastal Susceptibility Mapping Using Machine Learning and Deep Learning in Deltaic Louisiana",
       venue: "ISPRS International Journal of Geo-Information, 15(8), 346",
       link: "https://doi.org/10.3390/ijgi15080346"
     },
     {
-      type: "journal", year: 2026,
+      type: "journal", year: 2026, status: "Published", selected: true,
       authors: "Sresto, M. N. H. M. A., Meng, X., Awasthi, B., Siddika, S., Saha, S., Roy, S., Islam, A. H. M. M., Hossain, T., Ishmam, Z. S., & Setu, S. R.",
       title: "Integrating machine learning and remote sensing for comprehensive drought modeling in Louisiana, USA",
       venue: "Science of the Total Environment, 1056, 182386",
       link: "https://doi.org/10.1016/j.scitotenv.2026.182386"
     },
     {
-      type: "chapter", year: 2027,
+      type: "chapter", year: 2027, status: "Forthcoming",
       authors: "Hossain, T., Mostafiz, R. B., Rohli, R. V., & Bushra, N.",
       title: "Drought Risk Mitigation",
       venue: "In The Routledge Handbook of Disaster Mitigation and Preparedness (pp. 145–157). Routledge"
     },
     {
-      type: "chapter", year: 2026,
+      type: "chapter", year: 2026, status: "Published", selected: true,
       authors: "Hossain, T., & Mostafiz, R. B.",
       title: "Tropical Cyclone Risk in the Bay of Bengal: Advancing Multi-Hazard Planning and Resilience Strategies",
       venue: "In J. Collins, J. Done, & Y.-J. Zhu (Eds.), Tropical Cyclone Risk and Resilience (pp. 111–138). Springer Nature Switzerland"
     },
     {
-      type: "review", year: null,
+      type: "review", year: null, status: "Under review", selected: true,
       authors: "Hossain, T., Al Assi, A., Rohli, R. V., & Mostafiz, R. B.",
       title: "Climate Change Impacts on Global Agricultural Systems: A Comprehensive Systematic Review of Evidence, Mechanisms, and Future Projections",
       venue: "Environmental Management (under review)"
     },
     {
-      type: "review", year: 2026,
+      type: "review", year: 2026, status: "Preprint",
       authors: "Hossain, T., Mostafiz, R. B., Al Assi, A., & Rohli, R.",
       title: "Climate-Smart Agriculture: Adaptation Strategies, Technology Adoption, and Pathways to Resilient Food Systems",
       venue: "Preprint",
       link: "https://doi.org/10.21203/rs.3.rs-9671861/v1"
     },
     {
-      type: "review", year: null,
+      type: "review", year: null, status: "Under review",
       authors: "Sujakhu, N. M., Acharya, R., Adusumilli, N., Hossain, T., & He, J.",
       title: "Spatial Heterogeneity in Climate Change Vulnerability and Adaptation Strategies among Mountain Households: Evidence from Mustang District, Nepal",
       venue: "Land Use Policy (under review)"
     },
     {
-      type: "review", year: null,
+      type: "review", year: null, status: "Submitted",
       authors: "Mostafiz, R. B., & Hossain, T.",
       title: "Climate-Induced Migration and Agricultural Resilience: Insights from Hazard-Prone Coastal Louisiana",
       venue: "Springer Nature (submitted)"
     },
     {
-      type: "review", year: null,
+      type: "review", year: null, status: "Submitted",
       authors: "Mostafiz, R. B., & Hossain, T.",
       title: "Environmental Conservation and Economic Incentives",
       venue: "Springer (submitted)"
     },
     {
-      type: "review", year: 2026,
+      type: "review", year: 2026, status: "Revised", selected: true,
       authors: "Hossain, T., & Mostafiz, R. B.",
       title: "Surface Urban Heat Islands and Environmental Justice Reveal a Landsat Data Quality Hazard Across Four Louisiana Cities",
       venue: "Discover Cities (revised after peer review)"
     },
     {
-      type: "prep", year: 2026,
+      type: "prep", year: 2026, status: "In preparation",
       authors: "Hossain, T., Zhou, C., Conger, S., & Rohli, R. V.",
       title: "Estimating Daily Reference Evapotranspiration in Louisiana's Humid Subtropical Climate Using Machine Learning Approaches Under Limited Data Availability",
       venue: "Manuscript in preparation"
     },
     {
-      type: "review", year: 2026,
+      type: "review", year: 2026, status: "Revised",
       authors: "Hossain, T., & Mostafiz, R. B.",
       title: "Artificial Intelligence and Geospatial Technologies in Humanitarian Engineering: A Rapid Review of Applications for Disaster Prediction and Resilience",
       venue: "Book chapter, revised after peer review"
     },
     {
-      type: "review", year: 2026,
+      type: "review", year: 2026, status: "Revised",
       authors: "Mostafiz, R. B., & Hossain, T.",
       title: "Improving Drought Resilience in Louisiana Agriculture through the DIRT Irrigation Response Tool",
       venue: "Book chapter, revised after peer review"
     },
     {
-      type: "prep", year: 2026,
+      type: "prep", year: 2026, status: "In preparation",
       authors: "Hossain, T., Serinio, M. N., Adusumilli, N., Llones, C., Capuno, C., & Manalo, U.-N.",
       title: "Impact of Agricultural Training on Technical Efficiency of Rice Farmers in the Philippines: A Stochastic Frontier Analysis",
       venue: "Manuscript in preparation"
     },
     {
-      type: "prep", year: 2026,
+      type: "prep", year: 2026, status: "In preparation",
       authors: "Hossain, T., & Leitner, M.",
       title: "Multi-Temporal Remote Sensing and Deep Learning-Based Agricultural Damage Assessment and Crop Health Monitoring in Coastal Louisiana",
       venue: "Dissertation chapter, manuscript in preparation"
     },
     {
-      type: "prep", year: 2026,
+      type: "prep", year: 2026, status: "In preparation",
       authors: "Friedland, C., Lee, J., Kunku, L., Rahim, M. A., Rohli, R., Mostafiz, R. B., & Hossain, T.",
       title: "Enhancing Resilience: A Geospatial Decision Support Tool for Flood Risk Mitigation in Coastal Louisiana",
       venue: "Manuscript in preparation"
     },
     {
-      type: "other", year: 2025,
+      type: "other", year: 2025, status: "Working paper",
       authors: "Biswas, J., & Hossain, T.",
       title: "Distribution and Locational Effects of Fuel Stations on Traffic Flow in Dhaka City Corporation Areas",
       venue: "SSRN Working Paper"
     },
     {
-      type: "other", year: 2024,
+      type: "other", year: 2024, status: "Abstract",
       authors: "Hossain, T., Conger, S. D., Rohli, R. V., & Mostafiz, R. B.",
       title: "Improving Reference Evapotranspiration Estimates for Irrigation Scheduling in Louisiana",
       venue: "AGU Fall Meeting Abstracts 2024, H04-09"
     },
     {
-      type: "other", year: 2024,
+      type: "other", year: 2024, status: "Thesis",
       authors: "Hossain, T.",
       title: "Farmer's Adaptive Capacity and Adoption of Strategies to Climate Change among Mountain Communities in Nepal",
       venue: "M.S. Thesis, Louisiana State University and Agricultural & Mechanical College"
     },
     {
-      type: "presentation", year: 2026,
+      type: "presentation", year: 2026, status: "Accepted",
       authors: "Hossain, T., & Leitner, M.",
       title: "Multi-Hazard Susceptibility Mapping in Deltaic Louisiana: How Spatial Validation Design Governs Apparent Model Transferability",
       venue: "Accepted · AGU Annual Meeting · December 2026"
     },
     {
-      type: "presentation", year: 2026,
+      type: "presentation", year: 2026, status: "Accepted",
       authors: "Hossain, T., & Mostafiz, R. B.",
       title: "From Risk to Resilience: A Two-Part Systematic Synthesis of Climate Change Impacts on Global Agriculture and Evidence-Based Climate-Smart Adaptation",
       venue: "Accepted · AGU Annual Meeting · December 2026"
     },
     {
-      type: "presentation", year: 2026,
+      type: "presentation", year: 2026, status: "Presented",
       authors: "Hossain, T., & Leitner, M.",
       title: "Deltaic Geomorphology Governs the Transferability of Machine-Learning Coastal Hazard Models in Louisiana",
       venue: "Presented · GSA Connects 2026, Denver"
@@ -443,25 +443,25 @@ const SITE = {
       venue: "EGU General Assembly 2026 (EGU26)"
     },
     {
-      type: "presentation", year: 2026,
+      type: "presentation", year: 2026, status: "Presented",
       authors: "Hossain, T.",
       title: "Developing a Machine Learning Framework for Hazard Susceptibility Mapping and Land Use Vulnerability Assessment in Coastal Louisiana",
       venue: "Oral presentation · AAG Annual Meeting, San Francisco, CA · March 2026"
     },
     {
-      type: "presentation", year: 2025,
+      type: "presentation", year: 2025, status: "Presented",
       authors: "Hossain, T.",
       title: "Machine Learning-Enhanced Reference Evapotranspiration Modeling for Irrigation Resilience in Humid Louisiana",
       venue: "Oral presentation · AGU Fall Meeting, New Orleans, LA · December 2025 · H42D-04"
     },
     {
-      type: "presentation", year: 2025,
+      type: "presentation", year: 2025, status: "Presented",
       authors: "Hossain, T.",
       title: "Growing Against the Odds: Natural Hazards and the Fragility of Agricultural Systems",
       venue: "Poster · AGU Fall Meeting, New Orleans, LA · December 2025 · GC31J-0801"
     },
     {
-      type: "presentation", year: 2024,
+      type: "presentation", year: 2024, status: "Presented",
       authors: "Hossain, T.",
       title: "Improving Reference Evapotranspiration Estimates for Irrigation Scheduling in Louisiana",
       venue: "Poster · AGU Fall Meeting, Washington, DC · December 2024"

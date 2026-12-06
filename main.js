@@ -197,6 +197,7 @@
 
   // ---------- Publications ----------
   const PUB_TYPES = [
+    ["selected", "Selected"],
     ["all", "All"],
     ["journal", "Journal articles"],
     ["chapter", "Book chapters"],
@@ -206,8 +207,13 @@
     ["presentation", "Presentations"]
   ];
   const PUB_LABEL = {
-    journal: "Journal article", chapter: "Book chapter", review: "Under review / submitted", prep: "In preparation",
+    journal: "Journal article", chapter: "Book chapter", review: "Manuscript", prep: "Manuscript",
     other: "Working paper · abstract · thesis", presentation: "Conference presentation"
+  };
+  // Status pill colour group
+  const STATUS_TONE = {
+    "Published": "done", "Presented": "done", "Forthcoming": "soon", "Accepted": "soon",
+    "Under review": "review", "Submitted": "review", "Revised": "review", "Preprint": "review"
   };
   const pubs = S.publications || [];
   const boldMe = (authors) => {
@@ -218,17 +224,25 @@
   if (L.scholar) $("scholar-link").href = L.scholar; else $("scholar-link").remove();
 
   $("pubs").innerHTML = pubs.map((p) => `
-    <li class="pub" data-type="${esc(p.type)}">
+    <li class="pub" data-type="${esc(p.type)}"${p.selected ? ' data-selected="1"' : ""}>
       <div class="pub__year">${p.year ? esc(p.year) : "—"}</div>
       <div>
-        <span class="pub__type">${esc(PUB_LABEL[p.type] || p.type)}</span>
+        <div class="pub__meta"><span class="pub__type">${esc(PUB_LABEL[p.type] || p.type)}</span>${
+          p.status ? `<span class="pub__status pub__status--${STATUS_TONE[p.status] || "plain"}">${esc(p.status)}</span>` : ""}</div>
         <h3 class="pub__title">${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
         <p class="pub__authors">${boldMe(p.authors)}</p>
         <p class="pub__venue">${esc(p.venue)}</p>
         ${p.link ? `<a class="pub__link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link.replace(/^https?:\/\//, ""))} ↗</a>` : ""}
       </div>
     </li>`).join("");
-  makeTabs($("pub-tabs"), PUB_TYPES, pubs, ".pub");
+  const pubTabs = makeTabs($("pub-tabs"), PUB_TYPES, pubs, ".pub");
+  // "See all" button under the Selected view
+  const more = $("pubs-more");
+  if (more && pubs.some((p) => p.selected)) {
+    more.innerHTML = `<button type="button" class="text-link pubs__more">See all ${pubs.length} publications &amp; presentations →</button>`;
+    more.querySelector("button").addEventListener("click", () => pubTabs.select("all"));
+    $("pub-tabs").addEventListener("tabchange", (e) => { more.hidden = e.detail !== "selected"; });
+  } else if (more) more.remove();
 
   // ---------- Experience ----------
   const EXP_TYPES = [["all", "All"], ["research", "Research"], ["teaching", "Teaching"], ["professional", "Professional"]];
@@ -313,22 +327,26 @@
 
   // ---------- Tabs helper ----------
   function makeTabs(container, types, items, selector) {
-    const counts = { all: items.length };
+    const counts = { all: items.length, selected: items.filter((it) => it.selected).length };
     items.forEach((it) => { counts[it.type] = (counts[it.type] || 0) + 1; });
     const visible = types.filter(([k]) => counts[k]);
     container.innerHTML = visible.map(([k, label], i) =>
       `<button class="tab" role="tab" aria-selected="${i === 0}" data-filter="${k}">${esc(label)}<span class="count">${counts[k]}</span></button>`).join("");
     const list = container.closest("section").querySelectorAll(selector);
-    container.addEventListener("click", (ev) => {
-      const btn = ev.target.closest(".tab");
-      if (!btn) return;
-      const f = btn.dataset.filter;
-      container.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+    const select = (f) => {
+      container.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.filter === f)));
       list.forEach((el) => {
-        el.hidden = f !== "all" && el.dataset.type !== f;
+        el.hidden = f === "selected" ? el.dataset.selected !== "1" : f !== "all" && el.dataset.type !== f;
         if (!el.hidden) el.classList.add("is-in");
       });
+      container.dispatchEvent(new CustomEvent("tabchange", { detail: f }));
+    };
+    container.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".tab");
+      if (btn) select(btn.dataset.filter);
     });
+    if (visible.length && visible[0][0] !== "all") select(visible[0][0]);
+    return { select };
   }
 
   // ---------- Theme toggle ----------
