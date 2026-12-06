@@ -299,7 +299,9 @@ const SITE = {
     { name: "AGU Fall Meeting", place: "Washington, DC", lat: 38.9072, lng: -77.0369, kind: "talk", note: "Poster, December 2024" }
   ],
 
-  // type: "journal" | "chapter" | "review" | "other" | "presentation"
+  // type: "journal" | "chapter" | "review" | "prep" | "other" | "presentation"
+  // Optional per entry: status, selected: true, link (DOI), preprint, code, data, slides
+  //   e.g. code: "https://github.com/thossa4/multi-hazard-ml", data: "https://doi.org/10.5281/zenodo.XXXXXXX"
   publications: [
     {
       type: "journal", year: 2026, status: "Published", selected: true,

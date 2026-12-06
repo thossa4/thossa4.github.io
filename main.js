@@ -222,6 +222,14 @@
     return me ? safe.split(esc(me)).join(`<strong>${esc(me)}</strong>`) : safe;
   };
   if (L.scholar) $("scholar-link").href = L.scholar; else $("scholar-link").remove();
+  // Link row: DOI/paper, preprint, code, data, slides (any that are set in data.js)
+  const pubLinks = (p) => {
+    const main = p.link ? [[/doi\.org/.test(p.link) ? (p.status === "Preprint" ? "Preprint" : "DOI") : "Link", p.link]] : [];
+    const extra = [["Preprint", p.preprint], ["Code", p.code], ["Data", p.data], ["Slides", p.slides]].filter(([, u]) => u);
+    const all = main.concat(extra);
+    return all.length ? `<div class="pub__links">${all.map(([label, u]) =>
+      `<a class="pub__link" href="${esc(u)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join("")}</div>` : "";
+  };
 
   $("pubs").innerHTML = pubs.map((p) => `
     <li class="pub" data-type="${esc(p.type)}"${p.selected ? ' data-selected="1"' : ""}>
@@ -232,7 +240,7 @@
         <h3 class="pub__title">${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
         <p class="pub__authors">${boldMe(p.authors)}</p>
         <p class="pub__venue">${esc(p.venue)}</p>
-        ${p.link ? `<a class="pub__link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link.replace(/^https?:\/\//, ""))} ↗</a>` : ""}
+        ${pubLinks(p)}
       </div>
     </li>`).join("");
   const pubTabs = makeTabs($("pub-tabs"), PUB_TYPES, pubs, ".pub");
