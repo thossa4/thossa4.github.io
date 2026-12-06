@@ -274,16 +274,17 @@ const SITE = {
 
   // News strip near the top — newest first. Keep 4–6 items.
   news: [
-    { date: "Nov 2026", text: "Passed the doctoral general examination and defended my dissertation proposal. Now a Ph.D. candidate!" },
     { date: "Dec 2026", text: "Two abstracts accepted at the AGU Annual Meeting: multi-hazard susceptibility mapping, and climate-smart agriculture." },
+    { date: "Nov 2026", text: "Passed the doctoral general examination and defended my dissertation proposal. Now a Ph.D. candidate!" },
     { date: "Nov 2026", text: "Co-authored paper on machine learning and remote sensing for drought modeling in Louisiana published in Science of the Total Environment.", link: "https://doi.org/10.1016/j.scitotenv.2026.182386" },
     { date: "Oct 2026", text: "Book chapter on tropical cyclone risk in the Bay of Bengal published by Springer Nature in Tropical Cyclone Risk and Resilience." },
     { date: "Oct 2026", text: "Presented coastal-hazard model transferability research at GSA Connects 2026 in Denver." },
-    { date: "Aug 2026", text: "Started as Graduate Teaching Assistant for GEOG 4044 at LSU." },
-    { date: "Aug 2026", text: "Paper published in ISPRS International Journal of Geo-Information on multi-hazard coastal susceptibility.", link: "https://doi.org/10.3390/ijgi15080346" },
-    { date: "Mar 2026", text: "Received the AAG International Geographic Information Funds (IGIF) Graduate Research Award at the AAG Annual Meeting, San Francisco." },
-    { date: "Mar 2026", text: "Oral presentation at the AAG Annual Meeting, San Francisco." },
-    { date: "Dec 2025", text: "Oral talk and poster at AGU Fall Meeting, New Orleans." }
+    { date: "Aug 2026", text: "Paper published in ISPRS International Journal of Geo-Information on multi-hazard coastal susceptibility.", link: "https://doi.org/10.3390/ijgi15080346" }
+    // Older items, kept here to restore if wanted:
+    // { date: "Aug 2026", text: "Started as Graduate Teaching Assistant for GEOG 4044 at LSU." },
+    // { date: "Mar 2026", text: "Received the AAG International Geographic Information Funds (IGIF) Graduate Research Award at the AAG Annual Meeting, San Francisco." },
+    // { date: "Mar 2026", text: "Oral presentation at the AAG Annual Meeting, San Francisco." },
+    // { date: "Dec 2025", text: "Oral talk and poster at AGU Fall Meeting, New Orleans." }
   ],
 
   // Pins on the "Places" map. kind: "study" | "work" | "field" | "talk"

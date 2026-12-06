@@ -81,8 +81,8 @@
   // ---------- Stats (count up) ----------
   const allPubs = S.publications || [];
   const stats = [
-    { n: (S.education || []).length, label: "Degrees & certificates" },
-    { n: allPubs.filter((p) => p.type !== "presentation").length, label: "Papers, chapters & manuscripts" },
+    { n: allPubs.filter((p) => p.type === "journal" || p.type === "chapter").length, label: "Peer-reviewed articles & chapters" },
+    { n: allPubs.filter((p) => p.type === "review").length, label: "Manuscripts under review & preprints" },
     { n: allPubs.filter((p) => p.type === "presentation").length, label: "Conference presentations" },
     { n: new Date().getFullYear() - 2018, label: "Years in planning & research", suffix: "+" }
   ];
