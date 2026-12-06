@@ -172,6 +172,20 @@
       </div>
     </article>`).join("");
 
+  // ---------- How I work ----------
+  const approach = S.approach || [];
+  if (approach.length) {
+    $("approach-list").innerHTML = approach.map((a, i) => `
+      <li class="approach__item reveal">
+        <span class="approach__num mono">${String(i + 1).padStart(2, "0")}</span>
+        <h3>${esc(a.title)}</h3>
+        <p>${esc(a.text)}</p>
+        <p class="approach__proof">${esc(a.proof)}${a.page ? ` <a class="text-link" href="${esc(a.page)}">See the project →</a>` : ""}</p>
+      </li>`).join("");
+  } else {
+    $("approach").remove();
+  }
+
   // ---------- Gallery + lightbox ----------
   const gal = S.gallery || [];
   const gsec = $("gallery");

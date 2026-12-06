@@ -260,6 +260,32 @@ const SITE = {
     }
   ],
 
+  // "How I work" — principles, each backed by real work. `proof` is the evidence line; `page` optional.
+  approach: [
+    {
+      title: "Validate the way the map will be used",
+      text: "Hazard maps get used in places a model has never seen, so I test them that way: spatial blocks and buffered holdout zones instead of random splits.",
+      proof: "Under a contiguous-zone test with a 5 km buffer, multi-hazard F1 fell 12–54 points. Random splits had hidden that.",
+      page: "research/multi-hazard.html"
+    },
+    {
+      title: "Audit the data before trusting the model",
+      text: "A clean-looking satellite layer can still be wrong. I check inputs for quality failures and validate labels before any model sees them.",
+      proof: "An audit of Landsat surface temperature across 424 census tracts caught hidden data-quality failures before they skewed the heat-equity results."
+    },
+    {
+      title: "Benchmark, then choose the simplest model that holds up",
+      text: "I compare many algorithms on the same data and only keep extra complexity when it earns its cost.",
+      proof: "Eight ML and deep-learning models benchmarked for coastal hazards; ensemble stacking did not beat the best single model despite about five times the training cost.",
+      page: "research/multi-hazard.html"
+    },
+    {
+      title: "Make it usable by the people who decide",
+      text: "My planning background shapes the end product: maps and plain-language findings that planners and communities can act on.",
+      proof: "Stakeholder maps for Pointe-aux-Chênes and Montegut (Terrebonne Parish), and earlier work on Dhaka's Detailed Area Plan (2016–2035)."
+    }
+  ],
+
   // Photo gallery ("On the road") — newest first. size: "tall" | "wide" | "" (normal)
   gallery: [
     { src: "assets/photos/gsa-2026-1.jpg", focus: "35% 45%", event: "GSA Connects 2026 · Denver", caption: "Presenting my dissertation research on coastal hazard susceptibility", size: "wide" },
